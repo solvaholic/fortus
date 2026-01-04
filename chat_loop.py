@@ -6,7 +6,7 @@ import datetime
 MAX_MESSAGES = 100
 
 # Initialize an empty list to store message history
-messages_history = []
+messages = []
 
 # Set the log file name for this session
 LOG_FILE = f'chat-{datetime.datetime.now().isoformat()}.log'
@@ -18,9 +18,9 @@ def log_message(message):
         logfile.write('\n')
 
 while True:
-    if messages_history and len(messages_history) > MAX_MESSAGES:
+    if messages and len(messages) > MAX_MESSAGES:
         # Truncate history to avoid overflowing the context window
-        messages_history = messages_history[-MAX_MESSAGES:]
+        messages = messages[-MAX_MESSAGES:]
 
     user_input = input('Chat with history: ')
 
@@ -32,7 +32,7 @@ while True:
     try:
         response = chat(
             'granite4:micro',
-            messages=[{'role': 'user', 'content': user_input}]
+            messages=[*messages, {'role': 'user', 'content': user_input}]
         )
     except Exception as e:
         # log_message({'error': str(e)})
@@ -40,7 +40,7 @@ while True:
         continue
 
     # Add the assistant's response to the history
-    messages_history.append({
+    messages.append({
         'role': 'assistant',
         'content': response.message.content,
     })

@@ -7,9 +7,11 @@ Here's a high-level plan to build your application using a Granite 4 model:
 This project uses Python and manages dependencies with uv.
 
 ## State Management:
-- [ ] Design a state management system to handle data flow within the application.
+- [x] Design a state management system to handle data flow within the application.
 - [ ] Determine how user inputs, actions, and UI updates will be managed.
 - [ ] Implement mechanisms for storing and retrieving application state (e.g., Redux, MobX, or custom solution).
+
+Manage state in a file; Include it as a document with prompts (see [STATE.md](STATE.md)).
 
 ## File Operations Tools:
 - [ ] Identify the types of file operations required by your application (e.g., reading, writing, renaming, deleting).

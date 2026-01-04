@@ -83,4 +83,10 @@ ollama show --modelfile granite4:micro > models/granite4:micro.modelfile.txt
 
 > I'm building a chat app and would like your help designing a state management system. The application is simple, just a Python script using the ollama package to talk to a locally hosted Granite 4 model. The model expects to receive documents with a prompt, so I think it could make sense to:\n- Have the script maintain state in a .json file\n- Include the .json file as a document in prompts\n- Add instructions for using the state document, maybe these go in a prompt template?\n\nWhat do you think?
 
-Saved the response as [STATE.md](STATE.md)
+Saved the response as [STATE.md](STATE.md) and checked that off the list.
+
+- Determine how user inputs, actions, and UI updates will be managed.
+
+Right now we're just chatting, so I think holding on to the message history makes sense. Except .. woops .. chat_loop.py appends messages to message_history, and it never uses that variable.
+
+Looking back at [the example script](https://raw.githubusercontent.com/ollama/ollama-python/refs/heads/main/examples/chat-with-history.py) I think chat_loop.py should pass the whole message_history with each chat() completion. I made a couple changes to effect that.

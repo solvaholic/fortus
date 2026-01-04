@@ -57,3 +57,14 @@ def log_message(message):
 +        json.dump(message, logfile, indent=2)
         logfile.write('\n')
 ```
+
+## 2026-01-04
+Did `uv run chat_loop.py` and asked:
+
+> You are a software engineer. I would like to build an application that uses a Granite 4 model to build itself. Please help me write a very high level plan, just the bullet points, for achieving this. Here are a few milestomes I have in mind: \n- Enable state management\n- Write tools for file operations\n- Create an instruction or skill system\n- Create an evaluation system
+
+Saved the response as [PLAN.md](PLAN.md) and then:
+
+```shell
+sed -i.bak -e 's/^[0-9]*\. /## /' -e 's/^   - /- [ ] /' PLAN.md
+```

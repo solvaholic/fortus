@@ -1,8 +1,10 @@
 Here's a high-level plan to build your application using a Granite 4 model:
 
 ## Project Setup:
-- [ ] Choose the programming language and framework for your application.
-- [ ] Set up the development environment with necessary libraries and dependencies.
+- [x] Choose the programming language and framework for your application.
+- [x] Set up the development environment with necessary libraries and dependencies.
+
+This project uses Python and manages dependencies with uv.
 
 ## State Management:
 - [ ] Design a state management system to handle data flow within the application.

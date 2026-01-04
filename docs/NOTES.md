@@ -68,3 +68,19 @@ Saved the response as [PLAN.md](PLAN.md) and then:
 ```shell
 sed -i.bak -e 's/^[0-9]*\. /## /' -e 's/^   - /- [ ] /' PLAN.md
 ```
+
+We completed **Project Setup** yesterday, so I updated that in PLAN.md and added a note. Moving along to **State Management**..
+
+- Design a state management system to handle data flow within the application.
+
+The [Granite 4.0 Prompt engineering guide](https://github.com/ibm-granite/granite-4.0-language-models/blob/d48d3d52f648f5c292e1cd5c0fdb7fa8fbb9d23d/Granite%204.0%20Prompt%20engineering%20guide%20v2.md) describes system, user, and assistant roles, epxlains how Granite expects to receive documents and tools. And the granite4:micro modelfile seems to follow that guidance:
+
+```shell
+mkdir -p models
+curl -Lo models/granite4.promptguide.md "https://raw.githubusercontent.com/ibm-granite/granite-4.0-language-models/refs/heads/main/Granite%204.0%20Prompt%20engineering%20guide%20v2.md"
+ollama show --modelfile granite4:micro > models/granite4:micro.modelfile.txt
+```
+
+> I'm building a chat app and would like your help designing a state management system. The application is simple, just a Python script using the ollama package to talk to a locally hosted Granite 4 model. The model expects to receive documents with a prompt, so I think it could make sense to:\n- Have the script maintain state in a .json file\n- Include the .json file as a document in prompts\n- Add instructions for using the state document, maybe these go in a prompt template?\n\nWhat do you think?
+
+Saved the response as [STATE.md](STATE.md)

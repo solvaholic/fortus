@@ -8,10 +8,10 @@ This project uses Python and manages dependencies with uv.
 
 ## State Management:
 - [x] Design a state management system to handle data flow within the application.
-- [ ] Determine how user inputs, actions, and UI updates will be managed.
+- [x] Determine how user inputs, actions, and UI updates will be managed.
 - [ ] Implement mechanisms for storing and retrieving application state (e.g., Redux, MobX, or custom solution).
 
-Manage state in a file; Include it as a document with prompts (see [STATE.md](STATE.md)).
+Manage state in a file; Include it as a document with prompts (see [STATE.md](STATE.md)). When truncating message history, summarize the truncated messages and prepend the summary to the list.
 
 ## File Operations Tools:
 - [ ] Identify the types of file operations required by your application (e.g., reading, writing, renaming, deleting).

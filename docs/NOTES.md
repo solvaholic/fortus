@@ -90,3 +90,17 @@ Saved the response as [STATE.md](STATE.md) and checked that off the list.
 Right now we're just chatting, so I think holding on to the message history makes sense. Except .. woops .. chat_loop.py appends messages to message_history, and it never uses that variable.
 
 Looking back at [the example script](https://raw.githubusercontent.com/ollama/ollama-python/refs/heads/main/examples/chat-with-history.py) I think chat_loop.py should pass the whole message_history with each chat() completion. I made a couple changes to effect that.
+
+> Right now this chat message history is naively truncated after 100 messages. I think it could make sense to truncate after some token count, and maintain a thread summary as the oldest message. We're managing state in a document, so the messages list doesn't need to keep everything. For example, after truncation, a messages list might begin with the assistant asking, "What have we been talking about?" and the user responding with a short summary or bullet list. Let me know what you think of this approach, and how we might implement it in Python using just ollama and standard packages.
+
+Its first response had some issues, so I asked to change it.
+
+> I think that sounds good. The code examples won't work though. And after looking at it I think counting tokens will complicate things. Let's try just counting messages for now.\n\nWhen there are more than, say, 40 messages, truncate_messages() could:\n- Set messages_to_truncate = messages[:-20]\n- Return this list of messages:\n  - User says "Remind me what we've been talking about?"\n  - Assistant says f'{summarize_thread(messages_to_summarize)}'\n  - messages[-20:]\n\nThe summarize_thread() needs to use ollama, not openai. And it only needs to summarize the part of the thread it's truncating. It could simply:\n- Use chat() to summarize the message thread it receives\n\nPlease make those changes to the code examples, and update the plan as needed. Then play the plan back for me in markdown format.
+
+Didn't really like that either so I did:
+
+```shell
+ollama run granite4:tiny-h "Right now this chat message history is naively truncated after 100 messages. I think it could make sense to truncate after some message count, and maintain a thread summary as the oldest message. For example, after truncation, a messages list might begin with the user asking, \"What have we been talking about?\" and the assistant responding with a short summary or bullet list. Let me know what you think of this approach, and how we might implement it in Python using just ollama and standard packages." > docs/MESSAGE_HISTORY_tiny.md
+```
+
+That made an aligned but quite different sort of response. Anyway, the determination's made, I think. I'll pick this up at the next step, next time.
